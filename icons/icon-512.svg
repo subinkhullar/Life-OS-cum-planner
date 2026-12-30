@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Life Operating System cum Planner by Subin Khullar 😎
+  2027 Edition | Version 1.0
+  Copyright ©️ 2026 Subin Khullar. All rights reserved.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Life OS 512px Icon">
+  <defs>
+    <linearGradient id="bgGrad512" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#101727"/>
+      <stop offset="100%" stop-color="#080B12"/>
+    </linearGradient>
+    <linearGradient id="ringGrad512" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#34C759"/>
+    </linearGradient>
+    <radialGradient id="glow512" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(0, 212, 255, 0.24)"/>
+      <stop offset="100%" stop-color="rgba(0, 212, 255, 0)"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad512)"/>
+  <circle cx="256" cy="256" r="210" fill="url(#glow512)"/>
+
+  <!-- Subtle outer orbital halo -->
+  <circle cx="256" cy="256" r="168" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="26"/>
+
+  <!-- Primary Life Score progress arc -->
+  <circle cx="256" cy="256" r="168" fill="none" stroke="url(#ringGrad512)" stroke-width="26" stroke-linecap="round"
+          stroke-dasharray="792 264" transform="rotate(-90 256 256)"/>
+
+  <!-- Inner frosted glass core -->
+  <circle cx="256" cy="256" r="106" fill="#151A25" stroke="rgba(255,255,255,0.16)" stroke-width="4"/>
+
+  <!-- Minimalist Compass / North-Star Life Core -->
+  <path d="M256 180 L276 236 L332 256 L276 276 L256 332 L236 276 L180 256 L236 236 Z" fill="#00D4FF"/>
+  <circle cx="256" cy="256" r="13" fill="#080B12"/>
+</svg>
