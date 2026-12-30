@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<!--
+  Life Operating System cum Planner by Subin Khullar 😎
+  2027 Edition | Version 1.0
+  Copyright ©️ 2026 Subin Khullar. All rights reserved.
+-->
+<html lang="en" data-theme="midnight-obsidian" data-atmosphere="minimalist-dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>Life Operating System cum Planner by Subin Khullar 😎</title>
+  <meta name="description" content="Life Operating System cum Planner by Subin Khullar 😎 — Design Your Days. Master Your Life. Offline-first personal productivity, 3D calendar, goals, habits, health, focus, and journal.">
+  <meta name="author" content="Subin Khullar">
+  <meta name="application-name" content="Life OS">
+  <meta name="theme-color" content="#080B12">
+  <meta name="color-scheme" content="dark light">
+
+  <!-- iOS Home Screen & Mobile Web App Metadata -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Life OS">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- PWA Manifest & Icons -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Skip Link for Keyboard & Screen Reader Accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Live Announcement Region for Screen Readers -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Custom Visual Atmosphere & Background Layer -->
+  <div id="atmosphere-backdrop" class="atmosphere-backdrop" aria-hidden="true">
+    <div class="atmosphere-glow atmosphere-glow-primary"></div>
+    <div class="atmosphere-glow atmosphere-glow-secondary"></div>
+    <div id="custom-bg-layer" class="custom-bg-layer"></div>
+  </div>
+
+  <!-- Application Splash Screen -->
+  <div id="splash-screen" class="splash-screen" role="status" aria-label="Loading Life Operating System">
+    <div class="splash-card glass-panel">
+      <div class="splash-logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="64" height="64" class="brand-svg">
+          <defs>
+            <linearGradient id="splashRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00D4FF"/>
+              <stop offset="100%" stop-color="#34C759"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="4"/>
+          <circle cx="32" cy="32" r="26" fill="none" stroke="url(#splashRingGrad)" stroke-width="4" stroke-linecap="round" stroke-dasharray="120 44"/>
+          <circle cx="32" cy="32" r="9" fill="#00D4FF"/>
+        </svg>
+      </div>
+      <h1 class="splash-title">Life Operating System cum Planner</h1>
+      <p class="splash-creator">by Subin Khullar 😎</p>
+      <p class="splash-tagline">Design Your Days. Master Your Life.</p>
+      <div class="splash-loader" aria-hidden="true">
+        <div class="splash-loader-bar"></div>
+      </div>
+      <p class="splash-version">2027 Edition | Version 1.0</p>
+      <p class="splash-copyright">Copyright ©️ 2026 Subin Khullar. All rights reserved.</p>
+    </div>
+  </div>
+
+  <!-- First-Launch Onboarding Wizard -->
+  <section id="onboarding-overlay" class="onboarding-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="onboarding-heading">
+    <div class="onboarding-container glass-panel">
+      <header class="onboarding-header">
+        <div class="onboarding-brand">
+          <span class="brand-pill">Life OS · 2027 Edition</span>
+          <span class="onboarding-step-label" id="onboarding-step-label">Step 1 of 6</span>
+        </div>
+        <button type="button" id="btn-skip-onboarding" class="btn btn-ghost btn-sm">Skip Setup</button>
+      </header>
+
+      <div class="onboarding-progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" id="onboarding-progressbar">
+        <div class="onboarding-progress-fill" id="onboarding-progress-fill" style="width: 16.66%;"></div>
+      </div>
+
+      <form id="onboarding-form" class="onboarding-body" novalidate>
+        <!-- Question 1 -->
+        <div class="onboarding-step active" data-step="1">
+          <h2 id="onboarding-heading" class="onboarding-question">What would you like to manage?</h2>
+          <p class="onboarding-subtext">Choose your primary focus. You can unlock or adjust modules anytime.</p>
+          <div class="onboarding-options-grid" role="radiogroup" aria-label="Focus area">
+            <label class="option-card">
+              <input type="radio" name="focusScope" value="year">
+              <span class="option-card-content">
+                <span class="option-icon" aria-hidden="true">🎯</span>
+                <span class="option-title">My Year</span>
+                <span class="option-desc">Goals, habits, planning and productivity.</span>
+              </span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="focusScope" value="health">
+              <span class="option-card-content">
+                <span class="option-icon" aria-hidden="true">💚</span>
+                <span class="option-title">My Health</span>
+                <span class="option-desc">Fitness, water, sleep and activity.</span>
+              </span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="focusScope" value="complete" checked>
+              <span class="option-card-content">
+                <span class="option-icon" aria-hidden="true">✨</span>
+                <span class="option-title">My Complete Life</span>
+                <span class="option-desc">Everything integrated into one system.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="onboarding-step" data-step="2">
+          <h2 class="onboarding-question">What are your three biggest goals for 2027?</h2>
+          <p class="onboarding-subtext">Define meaningful targets. You can add milestones and more goals later.</p>
+          <div class="form-stack">
+            <div class="form-group">
+              <label for="onboard-goal-1">Goal 1 (Primary Focus)</label>
+              <input type="text" id="onboard-goal-1" class="input-field" placeholder="e.g., Launch my signature project or reach peak fitness" maxlength="140">
+            </div>
+            <div class="form-group">
+              <label for="onboard-goal-2">Goal 2</label>
+              <input type="text" id="onboard-goal-2" class="input-field" placeholder="e.g., Build consistent deep work or learn a new skill" maxlength="140">
+            </div>
+            <div class="form-group">
+              <label for="onboard-goal-3">Goal 3</label>
+              <input type="text" id="onboard-goal-3" class="input-field" placeholder="e.g., Strengthen financial reserves or travel intentionally" maxlength="140">
+            </div>
+          </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="onboarding-step" data-step="3">
+          <h2 class="onboarding-question">Which daily habits would you like to build?</h2>
+          <p class="onboarding-subtext">Enter 3 to 5 daily habits to begin tracking cleanly from day one.</p>
+          <div class="form-stack">
+            <div class="form-group">
+              <label for="onboard-habit-1">Habit 1</label>
+              <input type="text" id="onboard-habit-1" class="input-field" placeholder="e.g., Morning hydration & sunlight" maxlength="80">
+            </div>
+            <div class="form-group">
+              <label for="onboard-habit-2">Habit 2</label>
+              <input type="text" id="onboard-habit-2" class="input-field" placeholder="e.g., 30 minutes of focused reading" maxlength="80">
+            </div>
+            <div class="form-group">
+              <label for="onboard-habit-3">Habit 3</label>
+              <input type="text" id="onboard-habit-3" class="input-field" placeholder="e.g., Zero-distraction deep work block" maxlength="80">
+            </div>
+            <div class="form-group">
+              <label for="onboard-habit-4">Habit 4 (Optional)</label>
+              <input type="text" id="onboard-habit-4" class="input-field" placeholder="e.g., Evening mindfulness or stretching" maxlength="80">
+            </div>
+            <div class="form-group">
+              <label for="onboard-habit-5">Habit 5 (Optional)</label>
+              <input type="text" id="onboard-habit-5" class="input-field" placeholder="e.g., Screen-free wind-down before bed" maxlength="80">
+            </div>
+          </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="onboarding-step" data-step="4">
+          <h2 class="onboarding-question">Which days do you exercise?</h2>
+          <p class="onboarding-subtext">Select your planned workout days so rest days never penalise your Life Score.</p>
+          <div class="weekday-toggle-grid" role="group" aria-label="Exercise days">
+            <label class="day-chip"><input type="checkbox" name="workoutDays" value="1"><span>Mon</span></label>
+            <label class="day-chip"><input type="checkbox" name="workoutDays" value="2"><span>Tue</span></label>
+            <label class="day-chip"><input type="checkbox" name="workoutDays" value="3"><span>Wed</span></label>
+            <label class="day-chip"><input type="checkbox" name="workoutDays" value="4"><span>Thu</span></label>
+            <label class="day-chip"><input type="checkbox" name="workoutDays" value="5"><span>Fri</span></label>
+            <label class="day-chip"><input type="checkbox" name="workoutDays" value="6"><span>Sat</span></label>
+            <label class="day-chip"><input type="checkbox" name="workoutDays" value="0"><span>Sun</span></label>
+          </div>
+          <div class="form-group" style="margin-top: 1.25rem;">
+            <label for="onboard-exercise-pref">Preferred Exercise Style</label>
+            <select id="onboard-exercise-pref" class="input-field">
+              <option value="Strength & Conditioning">Strength &amp; Conditioning</option>
+              <option value="Running & Cardio">Running &amp; Cardio</option>
+              <option value="Yoga & Mobility">Yoga &amp; Mobility</option>
+              <option value="HIIT & Bodyweight">HIIT &amp; Bodyweight</option>
+              <option value="Mixed Training">Mixed Training</option>
+              <option value="Walking & Active Living">Walking &amp; Active Living</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="onboarding-step" data-step="5">
+          <h2 class="onboarding-question">Choose your personal visual atmosphere.</h2>
+          <p class="onboarding-subtext">Craft the ambient mood of your personal workspace.</p>
+          <div class="atmosphere-grid" role="radiogroup" aria-label="Visual atmosphere">
+            <label class="atmo-card"><input type="radio" name="atmosphere" value="mountain-lake"><span>🏔️ Mountain Lake</span></label>
+            <label class="atmo-card"><input type="radio" name="atmosphere" value="ocean-horizon"><span>🌊 Ocean Horizon</span></label>
+            <label class="atmo-card"><input type="radio" name="atmosphere" value="forest-retreat"><span>🌲 Forest Retreat</span></label>
+            <label class="atmo-card"><input type="radio" name="atmosphere" value="city-night"><span>🌃 City at Night</span></label>
+            <label class="atmo-card"><input type="radio" name="atmosphere" value="northern-lights"><span>🌌 Northern Lights</span></label>
+            <label class="atmo-card"><input type="radio" name="atmosphere" value="minimalist-dark" checked><span>🖤 Minimalist Dark</span></label>
+            <label class="atmo-card"><input type="radio" name="atmosphere" value="custom-bg"><span>🖼️ Custom Background</span></label>
+          </div>
+          <div id="onboard-custom-bg-wrap" class="form-group hidden" style="margin-top: 1rem;">
+            <label for="onboard-custom-bg-file">Upload Custom Background Image</label>
+            <input type="file" id="onboard-custom-bg-file" class="input-field" accept="image/*">
+          </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="onboarding-step" data-step="6">
+          <h2 class="onboarding-question">Let's personalise your Life OS.</h2>
+          <p class="onboarding-subtext">All data remains privately stored on your device.</p>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="onboard-display-name">Display Name</label>
+              <input type="text" id="onboard-display-name" class="input-field" placeholder="Your name" maxlength="60">
+            </div>
+            <div class="form-group">
+              <label for="onboard-avatar-file">Profile Photograph (Optional)</label>
+              <input type="file" id="onboard-avatar-file" class="input-field" accept="image/*">
+            </div>
+            <div class="form-group">
+              <label for="onboard-theme">Preferred Theme</label>
+              <select id="onboard-theme" class="input-field">
+                <option value="midnight-obsidian">Midnight Obsidian (Default)</option>
+                <option value="arctic-glass">Arctic Glass (Light)</option>
+                <option value="ocean-serenity">Ocean Serenity</option>
+                <option value="forest-zen">Forest Zen</option>
+                <option value="sunset-gold">Sunset Gold</option>
+                <option value="graphite-titanium">Graphite Titanium</option>
+                <option value="custom">Custom User Theme</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="onboard-accent-color">Accent Colour</label>
+              <input type="color" id="onboard-accent-color" class="input-color" value="#00D4FF">
+            </div>
+            <div class="form-group">
+              <label for="onboard-wake-time">Wake-Up Time</label>
+              <input type="time" id="onboard-wake-time" class="input-field" value="06:30">
+            </div>
+            <div class="form-group">
+              <label for="onboard-plan-time">Daily Planning Time</label>
+              <input type="time" id="onboard-plan-time" class="input-field" value="08:00">
+            </div>
+            <div class="form-group">
+              <label for="onboard-week-start">Week Starts On</label>
+              <select id="onboard-week-start" class="input-field">
+                <option value="1">Monday</option>
+                <option value="0">Sunday</option>
+              </select>
+            </div>
+            <div class="form-group toggle-group">
+              <label class="switch-label">
+                <input type="checkbox" id="onboard-notifications" checked>
+                <span>Enable In-App Reminders</span>
+              </label>
+              <label class="switch-label">
+                <input type="checkbox" id="onboard-sounds" checked>
+                <span>Enable Tactile Sound Effects</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <footer class="onboarding-footer">
+        <button type="button" id="btn-onboard-prev" class="btn btn-secondary" disabled>Back</button>
+        <div class="onboarding-footer-right">
+          <button type="button" id="btn-onboard-next" class="btn btn-primary">Continue</button>
+          <button type="button" id="btn-onboard-finish" class="btn btn-primary hidden">Launch My Life OS</button>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Main Application Shell -->
+  <div id="app-shell" class="app-shell">
+    <!-- Desktop Sidebar Navigation -->
+    <aside id="desktop-sidebar" class="sidebar glass-panel" aria-label="Primary Sidebar Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32">
+            <circle cx="18" cy="18" r="14" fill="none" stroke="var(--accent)" stroke-width="3"/>
+            <circle cx="18" cy="18" r="5" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Life OS</span>
+          <span class="brand-sub">by Subin Khullar 😎</span>
+        </div>
+      </div>
+
+      <button type="button" id="btn-sidebar-command" class="command-trigger" aria-label="Open Command Centre and Search (Ctrl+K)">
+        <span aria-hidden="true">⌘</span>
+        <span>Quick Search &amp; Actions</span>
+        <kbd>Ctrl+K</kbd>
+      </button>
+
+      <nav class="sidebar-nav" aria-label="Main Modules">
+        <button type="button" class="nav-item active" data-view="home" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Home</span>
+        </button>
+        <button type="button" class="nav-item" data-view="planner">
+          <span class="nav-icon" aria-hidden="true">☑</span><span class="nav-label">Planner</span>
+        </button>
+        <button type="button" class="nav-item" data-view="calendar">
+          <span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">3D Calendar</span>
+        </button>
+        <button type="button" class="nav-item" data-view="goals">
+          <span class="nav-icon" aria-hidden="true">◎</span><span class="nav-label">Goals</span>
+        </button>
+        <button type="button" class="nav-item" data-view="habits">
+          <span class="nav-icon" aria-hidden="true">✦</span><span class="nav-label">Habits</span>
+        </button>
+        <button type="button" class="nav-item" data-view="health">
+          <span class="nav-icon" aria-hidden="true">♥</span><span class="nav-label">Health</span>
+        </button>
+        <button type="button" class="nav-item" data-view="insights">
+          <span class="nav-icon" aria-hidden="true">◔</span><span class="nav-label">Insights</span>
+        </button>
+        <button type="button" class="nav-item" data-view="journal">
+          <span class="nav-icon" aria-hidden="true">✎</span><span class="nav-label">Journal</span>
+        </button>
+        <button type="button" class="nav-item" data-view="focus">
+          <span class="nav-icon" aria-hidden="true">◷</span><span class="nav-label">Focus</span>
+        </button>
+        <button type="button" class="nav-item" data-view="profile">
+          <span class="nav-icon" aria-hidden="true">☺</span><span class="nav-label">Profile</span>
+        </button>
+        <button type="button" class="nav-item" data-view="settings">
+          <span class="nav-icon" aria-hidden="true">⚙</span><span class="nav-label">Settings</span>
+        </button>
+      </nav>
+
+      <!-- Mini Ambient Audio Controller in Sidebar -->
+      <div class="sidebar-audio-mini glass-card">
+        <div class="audio-mini-top">
+          <span id="sidebar-audio-label" class="audio-mini-title">Ambient Off</span>
+          <button type="button" id="btn-audio-toggle-mini" class="btn-icon" aria-label="Toggle ambient audio">▶</button>
+        </div>
+        <div class="audio-mini-controls">
+          <select id="sidebar-ambient-select" class="input-field input-xs" aria-label="Select ambient soundscape">
+            <option value="none">Silence</option>
+            <option value="rain">Rain</option>
+            <option value="ocean">Ocean</option>
+            <option value="forest">Forest</option>
+            <option value="piano">Soft Piano</option>
+            <option value="meditation">Meditation Atmosphere</option>
+            <option value="focus">Focus Ambience</option>
+          </select>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="main-wrapper">
+      <!-- Sticky Top Bar / Mobile Sticky Daily Score Header -->
+      <header id="top-header" class="top-header glass-panel">
+        <div class="header-left">
+          <button type="button" id="btn-header-profile" class="avatar-btn" aria-label="Open Profile">
+            <img id="header-avatar-img" class="avatar-img hidden" alt="User profile photograph">
+            <span id="header-avatar-fallback" class="avatar-fallback" aria-hidden="true">S</span>
+          </button>
+          <div class="header-greeting-wrap">
+            <p id="header-greeting" class="header-greeting">Welcome to Life OS</p>
+            <p id="header-datetime" class="header-datetime">Wednesday · 2027</p>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div id="header-atmosphere-pill" class="atmosphere-pill" title="Visual Atmosphere">
+            <span id="header-atmosphere-icon" aria-hidden="true">🌌</span>
+            <span id="header-atmosphere-label" class="hide-xs">Minimalist Dark</span>
+          </div>
+
+          <button type="button" id="btn-header-score-pill" class="header-score-pill" aria-label="Today's Life Score">
+            <span class="score-dot" aria-hidden="true"></span>
+            <span id="header-score-value">0</span>
+            <span class="score-unit">/100</span>
+          </button>
+
+          <button type="button" id="btn-header-search" class="btn-icon" aria-label="Global Search and Quick Actions">
+            <span aria-hidden="true">🔍</span>
+          </button>
+
+          <button type="button" id="btn-header-notifications" class="btn-icon" aria-label="Reminders">
+            <span aria-hidden="true">🔔</span>
+            <span id="reminder-badge" class="badge-dot hidden" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" id="btn-header-settings" class="btn-icon" aria-label="Settings">
+            <span aria-hidden="true">⚙</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main View Content -->
+      <main id="main-content" class="main-content" tabindex="-1">
+
+        <!-- =========================================================
+             VIEW 1: HOME DASHBOARD
+             ========================================================= -->
+        <section id="view-home" class="app-view active" aria-labelledby="home-title">
+          <div class="view-header-row">
+            <div>
+              <h1 id="home-title" class="view-title">Mission Control</h1>
+              <p class="view-subtitle" id="home-subtitle">Design Your Days. Master Your Life.</p>
+            </div>
+            <div class="view-header-actions">
+              <button type="button" id="btn-open-briefing" class="btn btn-secondary btn-sm">Daily Briefing</button>
+              <button type="button" id="btn-customize-dashboard" class="btn btn-ghost btn-sm">Customise Layout</button>
+            </div>
+          </div>
+
+          <!-- PWA Install Banner (shown dynamically when supported/dismissible) -->
+          <div id="pwa-install-banner" class="glass-card install-banner hidden" role="region" aria-label="Install Life OS">
+            <div class="install-banner-text">
+              <strong>Install Life OS on your device</strong>
+              <span id="pwa-install-desc">Get offline-first app access from your Home Screen.</span>
+            </div>
+            <div class="install-banner-actions">
+              <button type="button" id="btn-pwa-install" class="btn btn-primary btn-sm">Install App</button>
+              <button type="button" id="btn-pwa-guide" class="btn btn-secondary btn-sm">How to Install</button>
+              <button type="button" id="btn-pwa-dismiss" class="btn btn-ghost btn-sm" aria-label="Dismiss install banner">✕</button>
+            </div>
+          </div>
+
+          <!-- Customisable Dashboard Grid -->
+          <div id="dashboard-grid" class="dashboard-grid">
+            <!-- Card 1: Dynamic Life Score -->
+            <article class="glass-card dash-card dash-card-score" data-module="life-score">
+              <div class="card-header">
+                <h2>Life Score</h2>
+                <span id="score-streak-badge" class="pill pill-accent">0 Day Streak</span>
+              </div>
+              <div class="life-score-body">
+                <div class="score-ring-container" id="life-score-ring-wrap">
+                  <svg class="score-ring-svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Daily Life Score progress ring">
+                    <defs>
+                      <linearGradient id="lifeScoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="var(--accent)"/>
+                        <stop offset="100%" stop-color="var(--success)"/>
+                      </linearGradient>
+                    </defs>
+                    <circle class="score-ring-track" cx="90" cy="90" r="76" stroke-width="12" fill="none"/>
+                    <circle id="life-score-ring-progress" class="score-ring-progress" cx="90" cy="90" r="76" stroke-width="12" fill="none" stroke="url(#lifeScoreGrad)" stroke-linecap="round" stroke-dasharray="477.52" stroke-dashoffset="477.52"/>
+                  </svg>
+                  <div class="score-ring-center">
+                    <span id="dashboard-life-score" class="score-number">0</span>
+                    <span class="score-caption">of 100</span>
+                  </div>
+                </div>
+                <div id="life-score-breakdown" class="score-breakdown-list">
+                  <!-- Populated dynamically by analytics.js -->
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Quick Actions -->
+            <article class="glass-card dash-card" data-module="quick-actions">
+              <div class="card-header">
+                <h2>Quick Actions</h2>
+              </div>
+              <div class="quick-actions-grid">
+                <button type="button" class="quick-action-btn" data-action="add-task"><span>＋</span>Add Task</button>
+                <button type="button" class="quick-action-btn" data-action="add-habit"><span>✦</span>Add Habit</button>
+                <button type="button" class="quick-action-btn" data-action="add-goal"><span>◎</span>Add Goal</button>
+                <button type="button" class="quick-action-btn" data-action="add-workout"><span>🏋</span>Log Workout</button>
+                <button type="button" class="quick-action-btn" data-action="add-journal"><span>✎</span>Journal Entry</button>
+                <button type="button" class="quick-action-btn" data-action="open-calendar"><span>▦</span>3D Calendar</button>
+                <button type="button" class="quick-action-btn" data-action="start-focus"><span>◷</span>Focus Timer</button>
+                <button type="button" class="quick-action-btn" data-action="log-water"><span>💧</span>+1 Water</button>
+              </div>
+            </article>
+
+            <!-- Card 3: Today's Priorities -->
+            <article class="glass-card dash-card" data-module="priorities">
+              <div class="card-header">
+                <h2>Today's Priorities</h2>
+                <button type="button" class="btn btn-ghost btn-xs" data-nav="planner">Open Planner →</button>
+              </div>
+              <ul id="dash-priorities-list" class="clean-list">
+                <li class="empty-state-inline">No priorities scheduled for today yet.</li>
+              </ul>
+            </article>
+
+            <!-- Card 4: Daily Habits -->
+            <article class="glass-card dash-card" data-module="habits">
+              <div class="card-header">
+                <h2>Daily Habits</h2>
+                <button type="button" class="btn btn-ghost btn-xs" data-nav="habits">All Habits →</button>
+              </div>
+              <ul id="dash-habits-list" class="clean-list">
+                <li class="empty-state-inline">Add your daily habits to start building momentum.</li>
+              </ul>
+            </article>
+
+            <!-- Card 5: Goal Progress -->
+            <article class="glass-card dash-card" data-module="goals">
+              <div class="card-header">
+                <h2>2027 Goal Progress</h2>
+                <button type="button" class="btn btn-ghost btn-xs" data-nav="goals">Manage Goals →</button>
+              </div>
+              <div id="dash-goals-list" class="stack-sm">
+                <p class="empty-state-inline">Define your 2027 goals to track milestones here.</p>
+              </div>
+            </article>
+
+            <!-- Card 6: Health Snapshot -->
+            <article class="glass-card dash-card" data-module="health">
+              <div class="card-header">
+                <h2>Health Snapshot</h2>
+                <button type="button" class="btn btn-ghost btn-xs" data-nav="health">Health Hub →</button>
+              </div>
+              <div id="dash-health-snapshot" class="health-mini-grid">
+                <div class="metric-tile">
+                  <span class="metric-label">Water</span>
+                  <strong id="dash-water-val">0 / 8</strong>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-label">Sleep</span>
+                  <strong id="dash-sleep-val">—</strong>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-label">Workout</span>
+                  <strong id="dash-workout-val">Pending</strong>
+                </div>
+                <div class="metric-tile">
+                  <span class="metric-label">Steps</span>
+                  <strong id="dash-steps-val">0</strong>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 7: Calendar Preview -->
+            <article class="glass-card dash-card" data-module="calendar">
+              <div class="card-header">
+                <h2>Calendar Preview</h2>
+                <button type="button" class="btn btn-ghost btn-xs" data-nav="calendar">3D View →</button>
+              </div>
+              <div id="dash-calendar-preview" class="dash-calendar-preview">
+                <!-- Populated dynamically -->
+              </div>
+            </article>
+
+            <!-- Card 8: Productivity Insights -->
+            <article class="glass-card dash-card" data-module="insights">
+              <div class="card-header">
+                <h2>Productivity Insights</h2>
+                <button type="button" class="btn btn-ghost btn-xs" data-nav="insights">Full Analytics →</button>
+              </div>
+              <div id="dash-insights-summary" class="insights-mini-wrap">
+                <canvas id="dash-sparkline-canvas" width="300" height="90" aria-label="7-day Life Score trend"></canvas>
+                <div id="dash-insights-stats" class="insights-mini-stats"></div>
+              </div>
+            </article>
+
+            <!-- Card 9: Daily Reflection -->
+            <article class="glass-card dash-card" data-module="reflection">
+              <div class="card-header">
+                <h2>Daily Reflection</h2>
+                <button type="button" class="btn btn-ghost btn-xs" data-nav="journal">Journal →</button>
+              </div>
+              <p id="dash-reflection-prompt" class="prompt-quote">What is one meaningful win you want to create today?</p>
+              <textarea id="dash-reflection-input" class="input-field textarea-sm" rows="3" placeholder="Write your reflection for today..."></textarea>
+              <div class="card-footer-row">
+                <span id="dash-reflection-status" class="muted-text">Auto-saves locally</span>
+                <button type="button" id="btn-save-dash-reflection" class="btn btn-primary btn-xs">Save Reflection</button>
+              </div>
+            </article>
+
+            <!-- Card 10: Motivational Message -->
+            <article class="glass-card dash-card" data-module="motivation">
+              <div class="card-header">
+                <h2>Daily Inspiration</h2>
+                <button type="button" id="btn-next-inspiration" class="btn btn-ghost btn-xs" aria-label="Next quote">↻ Next</button>
+              </div>
+              <blockquote id="dash-motivational-quote" class="inspiration-quote">
+                Clarity precedes mastery. One deliberate step today builds the year you envision.
+              </blockquote>
+            </article>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 2: DAILY PLANNER
+             ========================================================= -->
+        <section id="view-planner" class="app-view" aria-labelledby="planner-title" hidden>
+          <div class="view-header-row">
+            <div>
+              <h1 id="planner-title" class="view-title">Daily Planner</h1>
+              <p class="view-subtitle" id="planner-date-subtitle">Plan your priorities and tasks</p>
+            </div>
+            <div class="view-header-actions">
+              <input type="date" id="planner-date-picker" class="input-field input-sm" aria-label="Select planner date">
+              <button type="button" id="btn-planner-today" class="btn btn-secondary btn-sm">Today</button>
+              <button type="button" id="btn-open-task-modal" class="btn btn-primary btn-sm">+ New Task</button>
+            </div>
+          </div>
+
+          <div class="planner-layout">
+            <!-- Three Most Important Priorities (MITs) -->
+            <article class="glass-card">
+              <div class="card-header">
+                <h2>Top 3 Priorities</h2>
+                <span id="planner-mit-count" class="pill">0 / 3</span>
+              </div>
+              <ul id="planner-mit-list" class="task-list" aria-label="Top three priorities"></ul>
+            </article>
+
+            <!-- Additional Daily Tasks -->
+            <article class="glass-card">
+              <div class="card-header">
+                <h2>Additional Tasks</h2>
+                <div class="filter-row">
+                  <select id="planner-category-filter" class="input-field input-xs" aria-label="Filter tasks by category">
+                    <option value="all">All Areas</option>
+                  </select>
+                </div>
+              </div>
+              <ul id="planner-task-list" class="task-list" aria-label="Additional tasks"></ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 3: IMMERSIVE 3D CALENDAR
+             ========================================================= -->
+        <section id="view-calendar" class="app-view" aria-labelledby="calendar-title" hidden>
+          <div class="view-header-row">
+            <div>
+              <h1 id="calendar-title" class="view-title">Immersive 3D Calendar</h1>
+              <p class="view-subtitle">Navigate days, life scores, and events in layered depth</p>
+            </div>
+            <div class="view-header-actions">
+              <div class="segmented-control" role="tablist" aria-label="Calendar views">
+                <button type="button" class="seg-btn active" data-cal-view="3d" role="tab" aria-selected="true">3D Perspective</button>
+                <button type="button" class="seg-btn" data-cal-view="month" role="tab" aria-selected="false">Month</button>
+                <button type="button" class="seg-btn" data-cal-view="week" role="tab" aria-selected="false">Week</button>
+                <button type="button" class="seg-btn" data-cal-view="day" role="tab" aria-selected="false">Day</button>
+                <button type="button" class="seg-btn" data-cal-view="year" role="tab" aria-selected="false">Year</button>
+              </div>
+              <label class="switch-label compact">
+                <input type="checkbox" id="cal-flat-mode-toggle">
+                <span>Flat Mode</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Calendar Controls -->
+          <div class="glass-card calendar-toolbar">
+            <div class="cal-nav-group">
+              <button type="button" id="btn-cal-prev" class="btn btn-secondary btn-sm" aria-label="Previous period">◀</button>
+              <h2 id="cal-period-label" class="cal-period-label">January 2027</h2>
+              <button type="button" id="btn-cal-next" class="btn btn-secondary btn-sm" aria-label="Next period">▶</button>
+            </div>
+            <div class="cal-actions-group">
+              <select id="cal-year-select" class="input-field input-xs" aria-label="Select year">
+                <option value="2026">2026</option>
+                <option value="2027" selected>2027</option>
+                <option value="2028">2028</option>
+                <option value="2029">2029</option>
+                <option value="2030">2030</option>
+              </select>
+              <button type="button" id="btn-cal-today" class="btn btn-secondary btn-sm">Today</button>
+              <button type="button" id="btn-add-cal-event" class="btn btn-primary btn-sm">+ Event</button>
+            </div>
+          </div>
+
+          <!-- 3D / Calendar Render Stage & Selected Date Inspector -->
+          <div class="calendar-workspace">
+            <div id="calendar-stage-container" class="glass-card calendar-stage-container">
+              <div id="calendar-3d-stage" class="calendar-3d-stage"></div>
+              <div class="cal-score-legend" aria-label="Daily Life Score Intensity Legend">
+                <span>Score Intensity:</span>
+                <span class="legend-chip level-0">0</span>
+                <span class="legend-chip level-1">1–24</span>
+                <span class="legend-chip level-2">25–49</span>
+                <span class="legend-chip level-3">50–74</span>
+                <span class="legend-chip level-4">75–99</span>
+                <span class="legend-chip level-5">100</span>
+              </div>
+            </div>
+
+            <aside id="calendar-inspector" class="glass-card calendar-inspector" aria-label="Selected Date Record">
+              <div class="card-header">
+                <h2 id="inspector-date-heading">Select a Date</h2>
+                <span id="inspector-score-badge" class="pill">Score: 0</span>
+              </div>
+              <div id="inspector-body" class="inspector-body">
+                <p class="muted-text">Click any calendar tile to inspect its saved tasks, habits, health logs, events, and journal reflections.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 4: GOAL MANAGEMENT SYSTEM
+             ========================================================= -->
+        <section id="view-goals" class="app-view" aria-labelledby="goals-title" hidden>
+          <div class="view-header-row">
+            <div>
+              <h1 id="goals-title" class="view-title">Annual Goals</h1>
+              <p class="view-subtitle">Milestones, next actions, and life area alignment</p>
+            </div>
+            <div class="view-header-actions">
+              <select id="goals-year-filter" class="input-field input-xs" aria-label="Filter goals by year">
+                <option value="2027">2027</option>
+                <option value="2026">2026</option>
+                <option value="2028">2028</option>
+                <option value="all">All Years</option>
+              </select>
+              <select id="goals-area-filter" class="input-field input-xs" aria-label="Filter goals by life area">
+                <option value="all">All Life Areas</option>
+              </select>
+              <button type="button" id="btn-open-goal-modal" class="btn btn-primary btn-sm">+ New Goal</button>
+            </div>
+          </div>
+
+          <div id="goals-list-container" class="goals-grid">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 5: HABIT TRACKER
+             ========================================================= -->
+        <section id="view-habits" class="app-view" aria-labelledby="habits-title" hidden>
+          <div class="view-header-row">
+            <div>
+              <h1 id="habits-title" class="view-title">Habit Tracker</h1>
+              <p class="view-subtitle">Daily consistency, streaks, and annual heatmaps</p>
+            </div>
+            <div class="view-header-actions">
+              <button type="button" id="btn-toggle-archived-habits" class="btn btn-ghost btn-sm">Show Archived</button>
+              <button type="button" id="btn-open-habit-modal" class="btn btn-primary btn-sm">+ New Habit</button>
+            </div>
+          </div>
+
+          <div class="habits-layout">
+            <article class="glass-card">
+              <div class="card-header">
+                <h2>Today's Scheduled Habits</h2>
+                <span id="habits-completion-pill" class="pill">0 / 0</span>
+              </div>
+              <div id="habits-list-container" class="stack-sm"></div>
+            </article>
+
+            <article class="glass-card">
+              <div class="card-header">
+                <h2>Habit Consistency Heatmap</h2>
+                <select id="habit-heatmap-select" class="input-field input-xs" aria-label="Select habit for heatmap">
+                  <option value="all">All Habits Combined</option>
+                </select>
+              </div>
+              <div id="habit-heatmap-container" class="heatmap-container"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 6: HEALTH & WELLNESS DASHBOARD
+             ========================================================= -->
+        <section id="view-health" class="app-view" aria-labelledby="health-title" hidden>
+          <div class="view-header-row">
+            <div>
+              <h1 id="health-title" class="view-title">Health &amp; Wellness</h1>
+              <p class="view-subtitle">Workouts, hydration, sleep, activity, and wellness journal</p>
+            </div>
+            <div class="view-header-actions">
+              <input type="date" id="health-date-picker" class="input-field input-sm" aria-label="Select health log date">
+            </div>
+          </div>
+
+          <div class="health-grid">
+            <!-- A. Workout Tracker -->
+            <article class="glass-card health-card-wide">
+              <div class="card-header">
+                <h2>Workout Tracker</h2>
+                <div class="card-header-actions">
+                  <button type="button" id="btn-manage-exercises" class="btn btn-ghost btn-xs">Exercises</button>
+                  <button type="button" id="btn-open-workout-modal" class="btn btn-primary btn-xs">+ Log Workout</button>
+                </div>
+              </div>
+              <div id="workout-schedule-banner" class="muted-text" style="margin-bottom: 0.75rem;"></div>
+              <div id="workout-logs-list" class="stack-sm"></div>
+            </article>
+
+            <!-- B. Water Tracker -->
+            <article class="glass-card">
+              <div class="card-header">
+                <h2>Hydration</h2>
+                <button type="button" id="btn-water-target" class="btn btn-ghost btn-xs">Set Target</button>
+              </div>
+              <div class="water-tracker-body">
+                <div id="water-glasses-grid" class="water-glasses-grid" role="group" aria-label="Water glasses"></div>
+                <p id="water-progress-text" class="metric-sub">0 of 8 glasses completed</p>
+                <div class="water-btn-row">
+                  <button type="button" id="btn-water-minus" class="btn btn-secondary btn-sm">-1 Glass</button>
+                  <button type="button" id="btn-water-plus" class="btn btn-primary btn-sm">+1 Glass</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- C. Sleep Tracker -->
+            <article class="glass-card">
+              <div class="card-header">
+                <h2>Sleep Tracker</h2>
+              </div>
+              <form id="sleep-log-form" class="form-stack">
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="sleep-bedtime">Bedtime</label>
+                    <input type="time" id="sleep-bedtime" class="input-field">
+                  </div>
+                  <div class="form-group">
+                    <label for="sleep-waketime">Wake Time</label>
+                    <input type="time" id="sleep-waketime" class="input-field">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="sleep-quality">Sleep Quality (1–5)</label>
+                  <input type="range" id="sleep-quality" min="1" max="5" value="4">
+                </div>
+                <div class="card-footer-row">
+                  <span id="sleep-duration-display" class="pill">Duration: —</span>
+                  <button type="submit" class="btn btn-primary btn-xs">Save Sleep</button>
+                </div>
+              </form>
+              <canvas id="sleep-chart-canvas" width="320" height="120" aria-label="Weekly sleep duration chart"></canvas>
+            </article>
+
+            <!-- D. Activity Tracker -->
+            <article class="glass-card">
+              <div class="card-header">
+                <h2>Manual Activity Log</h2>
+              </div>
+              <form id="activity-log-form" class="form-stack">
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="activity-steps">Daily Steps</label>
+                    <input type="number" id="activity-steps" class="input-field" min="0" max="200000" placeholder="0">
+                  </div>
+                  <div class="form-group">
+                    <label for="activity-minutes">Active Minutes</label>
+                    <input type="number" id="activity-minutes" class="input-field" min="0" max="1440" placeholder="0">
+                  </div>
+                </div>
+                <p class="muted-text tiny">Manual entry only. No fabricated step data.</p>
+                <button type="submit" class="btn btn-primary btn-xs">Save Activity</button>
+              </form>
+            </article>
+
+            <!-- E. Wellness Journal -->
+            <article class="glass-card">
+              <div class="card-header">
+                <h2>Wellness Check-In</h2>
+              </div>
+              <form id="wellness-mood-form" class="form-stack">
+                <div class="form-group">
+                  <label for="wellness-mood">Mood</label>
+                  <select id="wellness-mood" class="input-field">
+                    <option value="Energised">Energised</option>
+                    <option value="Calm">Calm</option>
+                    <option value="Focused">Focused</option>
+                    <option value="Grateful">Grateful</option>
+                    <option value="Neutral">Neutral</option>
+                    <option value="Tired">Tired</option>
+                    <option value="Stressed">Stressed</option>
+                  </select>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="wellness-energy">Energy (1–10)</label>
+                    <input type="range" id="wellness-energy" min="1" max="10" value="7">
+                  </div>
+                  <div class="form-group">
+                    <label for="wellness-stress">Stress (1–10)</label>
+                    <input type="range" id="wellness-stress" min="1" max="10" value="3">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="wellness-notes">Notes</label>
+                  <input type="text" id="wellness-notes" class="input-field" placeholder="How does your body and mind feel?">
+                </div>
+                <button type="submit" class="btn btn-primary btn-xs">Save Check-In</button>
+              </form>
+            </article>
+
+            <!-- F. Health Analytics -->
+            <article class="glass-card health-card-wide">
+              <div class="card-header">
+                <h2>Health Trends (Real Recorded Data)</h2>
+                <div class="segmented-control compact">
+                  <button type="button" class="seg-btn active" data-health-range="7">7 Days</button>
+                  <button type="button" class="seg-btn" data-health-range="30">30 Days</button>
+                </div>
+              </div>
+              <canvas id="health-trends-canvas" width="640" height="180" aria-label="Health analytics trends chart"></canvas>
+            </article>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 7: ANALYTICS & LIFE INSIGHTS
+             ========================================================= -->
+        <section id="view-insights" class="app-view" aria-labelledby="insights-title" hidden>
+          <div class="view-header-row">
+            <div>
+              <h1 id="insights-title" class="view-title">Analytics &amp; Life Insights</h1>
+              <p class="view-subtitle">Authentic metrics calculated strictly from your recorded days</p>
+            </div>
+            <div class="view-header-actions">
+              <div class="segmented-control" role="tablist" aria-label="Analytics range">
+                <button type="button" class="seg-btn active" data-insight-range="7">7D</button>
+                <button type="button" class="seg-btn" data-insight-range="30">30D</button>
+                <button type="button" class="seg-btn" data-insight-range="90">90D</button>
+                <button type="button" class="seg-btn" data-insight-range="365">Year</button>
+              </div>
+              <button type="button" id="btn-weekly-review" class="btn btn-secondary btn-sm">Weekly Review</button>
+              <button type="button" id="btn-yearly-review" class="btn btn-secondary btn-sm">Yearly Review</button>
+            </div>
+          </div>
+
+          <div class="insights-kpi-grid" id="insights-kpi-grid">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="insights-charts-grid">
+            <article class="glass-card">
+              <div class="card-header">
+                <h2>Life Score History</h2>
+              </div>
+              <canvas id="insights-score-chart" width="600" height="220" aria-label="Life Score chart"></canvas>
+            </article>
+
+            <article class="glass-card">
+              <div class="card-header">
+                <h2>Habit &amp; Focus Consistency</h2>
+              </div>
+              <canvas id="insights-habit-chart" width="600" height="220" aria-label="Habit and Focus chart"></canvas>
+            </article>
+
+            <article class="glass-card insights-wide">
+              <div class="card-header">
+                <h2>Personal Achievements &amp; Milestones</h2>
+              </div>
+              <div id="achievements-grid" class="achievements-grid"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 8: NOTES & PERSONAL JOURNAL
+             ========================================================= -->
+        <section id="view-journal" class="app-view" aria-labelledby="journal-title" hidden>
+          <div class="view-header-row">
+            <div>
+              <h1 id="journal-title" class="view-title">Notes &amp; Personal Journal</h1>
+              <p class="view-subtitle">Gratitude, daily reflections, and searchable free-form notes</p>
+            </div>
+            <div class="view-header-actions">
+              <input type="search" id="journal-search-input" class="input-field input-sm" placeholder="Search entries or tags...">
+              <input type="date" id="journal-date-filter" class="input-field input-sm" aria-label="Filter journal by date">
+              <button type="button" id="btn-new-journal" class="btn btn-primary btn-sm">+ New Entry</button>
+            </div>
+          </div>
+
+          <div class="journal-layout">
+            <aside class="glass-card journal-list-panel">
+              <div class="card-header">
+                <h2>Saved Entries</h2>
+                <button type="button" id="btn-journal-clear-filter" class="btn btn-ghost btn-xs">Show All</button>
+              </div>
+              <div id="journal-entries-list" class="stack-sm"></div>
+            </aside>
+
+            <article class="glass-card journal-editor-panel">
+              <form id="journal-editor-form" class="form-stack">
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="journal-entry-date">Date</label>
+                    <input type="date" id="journal-entry-date" class="input-field" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="journal-entry-type">Entry Type</label>
+                    <select id="journal-entry-type" class="input-field">
+                      <option value="reflection">Daily Reflection</option>
+                      <option value="gratitude">Gratitude</option>
+                      <option value="note">Free-Form Note</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="journal-entry-title">Title</label>
+                  <input type="text" id="journal-entry-title" class="input-field" placeholder="Entry title..." maxlength="140">
+                </div>
+                <p id="journal-prompt-banner" class="prompt-quote"></p>
+                <div class="form-group">
+                  <label for="journal-entry-content">Content</label>
+                  <textarea id="journal-entry-content" class="input-field" rows="9" placeholder="Write freely. Your historical entries are never overwritten automatically."></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="journal-entry-tags">Tags (comma separated)</label>
+                  <input type="text" id="journal-entry-tags" class="input-field" placeholder="clarity, gratitude, 2027">
+                </div>
+                <div class="card-footer-row">
+                  <span id="journal-autosave-status" class="muted-text">Ready</span>
+                  <div class="btn-row">
+                    <button type="button" id="btn-delete-journal" class="btn btn-danger btn-xs hidden">Delete</button>
+                    <button type="submit" class="btn btn-primary btn-sm">Save Entry</button>
+                  </div>
+                </div>
+              </form>
+            </article>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 9: PRODUCTIVITY & FOCUS SYSTEM
+             ========================================================= -->
+        <section id="view-focus" class="app-view" aria-labelledby="focus-title" hidden>
+          <div class="view-header-row">
+            <div>
+              <h1 id="focus-title" class="view-title">Focus Mode</h1>
+              <p class="view-subtitle">Deep work Pomodoro sessions &amp; procedural ambient soundscapes</p>
+            </div>
+            <div class="view-header-actions">
+              <button type="button" id="btn-focus-fullscreen" class="btn btn-secondary btn-sm">Distraction-Free View</button>
+            </div>
+          </div>
+
+          <div class="focus-layout">
+            <article id="focus-timer-card" class="glass-card focus-timer-card">
+              <div class="segmented-control" role="tablist" aria-label="Focus mode">
+                <button type="button" class="seg-btn active" data-focus-mode="focus">Focus</button>
+                <button type="button" class="seg-btn" data-focus-mode="short">Short Break</button>
+                <button type="button" class="seg-btn" data-focus-mode="long">Long Break</button>
+              </div>
+
+              <div class="focus-clock-wrap">
+                <svg class="focus-ring-svg" viewBox="0 0 220 220" width="220" height="220">
+                  <circle class="score-ring-track" cx="110" cy="110" r="96" stroke-width="10" fill="none"/>
+                  <circle id="focus-ring-progress" class="score-ring-progress" cx="110" cy="110" r="96" stroke-width="10" fill="none" stroke="var(--accent)" stroke-linecap="round" stroke-dasharray="603.19" stroke-dashoffset="0"/>
+                </svg>
+                <div class="focus-time-center">
+                  <span id="focus-timer-display" class="focus-time-text">25:00</span>
+                  <span id="focus-mode-label" class="muted-text">Deep Focus</span>
+                </div>
+              </div>
+
+              <div class="focus-task-link">
+                <input type="text" id="focus-session-label" class="input-field input-sm" placeholder="What are you focusing on?">
+              </div>
+
+              <div class="focus-controls-row">
+                <button type="button" id="btn-focus-start" class="btn btn-primary">Start</button>
+                <button type="button" id="btn-focus-pause" class="btn btn-secondary" disabled>Pause</button>
+                <button type="button" id="btn-focus-reset" class="btn btn-ghost">Reset</button>
+              </div>
+
+              <div class="focus-durations-row">
+                <label>Focus (min)<input type="number" id="focus-dur-work" class="input-field input-xs" min="1" max="180" value="25"></label>
+                <label>Short (min)<input type="number" id="focus-dur-short" class="input-field input-xs" min="1" max="60" value="5"></label>
+                <label>Long (min)<input type="number" id="focus-dur-long" class="input-field input-xs" min="1" max="90" value="15"></label>
+              </div>
+            </article>
+
+            <article class="glass-card">
+              <div class="card-header">
+                <h2>Sound &amp; Music Studio</h2>
+              </div>
+              <div class="form-stack">
+                <div class="form-group">
+                  <label for="audio-ambient-type">Ambient Soundscape</label>
+                  <select id="audio-ambient-type" class="input-field">
+                    <option value="none">Silence</option>
+                    <option value="rain">Rain (Procedural)</option>
+                    <option value="ocean">Ocean Waves (Procedural)</option>
+                    <option value="forest">Forest Breeze (Procedural)</option>
+                    <option value="piano">Soft Piano Pad (Procedural)</option>
+                    <option value="meditation">Meditation Atmosphere (Procedural)</option>
+                    <option value="focus">Focus Brown-Noise Ambience</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="audio-custom-file">Import Local Audio File (MP3/WAV/OGG)</label>
+                  <input type="file" id="audio-custom-file" class="input-field" accept="audio/*">
+                  <div id="audio-custom-tracks" class="stack-xs" style="margin-top: 0.5rem;"></div>
+                </div>
+
+                <div class="audio-controls-bar">
+                  <button type="button" id="btn-audio-play" class="btn btn-primary btn-xs">Play</button>
+                  <button type="button" id="btn-audio-pause" class="btn btn-secondary btn-xs">Pause</button>
+                  <button type="button" id="btn-audio-stop" class="btn btn-ghost btn-xs">Stop</button>
+                  <label class="switch-label compact"><input type="checkbox" id="audio-loop-toggle" checked><span>Loop</span></label>
+                  <label class="switch-label compact"><input type="checkbox" id="audio-mute-toggle"><span>Mute</span></label>
+                </div>
+
+                <div class="form-group">
+                  <label for="audio-vol-master">Master Volume</label>
+                  <input type="range" id="audio-vol-master" min="0" max="1" step="0.05" value="0.7">
+                </div>
+                <div class="form-group">
+                  <label for="audio-vol-music">Ambient Music Volume</label>
+                  <input type="range" id="audio-vol-music" min="0" max="1" step="0.05" value="0.6">
+                </div>
+                <div class="form-group">
+                  <label for="audio-vol-sfx">Sound Effects Volume</label>
+                  <input type="range" id="audio-vol-sfx" min="0" max="1" step="0.05" value="0.8">
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-card focus-history-card">
+              <div class="card-header">
+                <h2>Completed Focus Sessions</h2>
+                <span id="focus-total-minutes" class="pill">0 min total</span>
+              </div>
+              <ul id="focus-history-list" class="clean-list"></ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 10: PERSONAL PROFILE
+             ========================================================= -->
+        <section id="view-profile" class="app-view" aria-labelledby="profile-title" hidden>
+          <div class="view-header-row">
+            <div>
+              <h1 id="profile-title" class="view-title">Personal Profile</h1>
+              <p class="view-subtitle">Your identity, routine preferences, and personal photo</p>
+            </div>
+          </div>
+
+          <div class="profile-layout">
+            <article class="glass-card profile-photo-card">
+              <div class="profile-avatar-preview-wrap">
+                <img id="profile-avatar-preview" class="profile-avatar-large hidden" alt="Profile preview">
+                <div id="profile-avatar-placeholder" class="profile-avatar-placeholder">S</div>
+              </div>
+              <h2 id="profile-card-name">User</h2>
+              <p id="profile-card-motto" class="muted-text">Design Your Days. Master Your Life.</p>
+              <div class="btn-row">
+                <label class="btn btn-primary btn-sm" for="profile-photo-upload">Upload Photo</label>
+                <input type="file" id="profile-photo-upload" class="sr-only" accept="image/*">
+                <button type="button" id="btn-remove-profile-photo" class="btn btn-ghost btn-sm">Remove Photo</button>
+              </div>
+              <p class="muted-text tiny">Stored locally as an optimised Blob in IndexedDB.</p>
+            </article>
+
+            <article class="glass-card">
+              <div class="card-header">
+                <h2>Personal Information &amp; Routine</h2>
+              </div>
+              <form id="profile-form" class="form-grid-2">
+                <div class="form-group">
+                  <label for="profile-display-name">Display Name</label>
+                  <input type="text" id="profile-display-name" class="input-field" maxlength="60">
+                </div>
+                <div class="form-group">
+                  <label for="profile-motto">Personal Motto</label>
+                  <input type="text" id="profile-motto" class="input-field" maxlength="140">
+                </div>
+                <div class="form-group">
+                  <label for="profile-dob">Date of Birth (Optional)</label>
+                  <input type="date" id="profile-dob" class="input-field">
+                </div>
+                <div class="form-group">
+                  <label for="profile-timezone">Time Zone</label>
+                  <select id="profile-timezone" class="input-field"></select>
+                </div>
+                <div class="form-group">
+                  <label for="profile-language">Preferred Language</label>
+                  <select id="profile-language" class="input-field">
+                    <option value="en">English</option>
+                    <option value="en-IN">English (India)</option>
+                    <option value="en-GB">English (UK)</option>
+                    <option value="en-US">English (US)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="profile-wake-time">Wake-Up Time</label>
+                  <input type="time" id="profile-wake-time" class="input-field">
+                </div>
+                <div class="form-group">
+                  <label for="profile-plan-time">Daily Planning Time</label>
+                  <input type="time" id="profile-plan-time" class="input-field">
+                </div>
+                <div class="form-group">
+                  <label for="profile-week-start">Week Starts On</label>
+                  <select id="profile-week-start" class="input-field">
+                    <option value="1">Monday</option>
+                    <option value="0">Sunday</option>
+                  </select>
+                </div>
+                <div class="form-group span-2">
+                  <button type="submit" class="btn btn-primary">Save Profile</button>
+                </div>
+              </form>
+            </article>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 11: SETTINGS, BACKUP & ABOUT
+             ========================================================= -->
+        <section id="view-settings" class="app-view" aria-labelledby="settings-title" hidden>
+          <div class="view-header-row">
+            <div>
+              <h1 id="settings-title" class="view-title">Settings</h1>
+              <p class="view-subtitle">Themes, Life Score weights, reminders, backups, and about</p>
+            </div>
+            <div class="view-header-actions">
+              <button type="button" id="btn-rerun-onboarding" class="btn btn-secondary btn-sm">Edit Onboarding Setup</button>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <!-- Theme & Atmosphere -->
+            <article class="glass-card">
+              <div class="card-header">
+                <h2>Appearance &amp; Theme</h2>
+              </div>
+              <div class="form-stack">
+                <div class="form-group">
+                  <label for="settings-theme-select">Colour Theme</label>
+                  <select id="settings-theme-select" class="input-field">
+                    <option value="midnight-obsidian">Midnight Obsidian (Default)</option>
+                    <option value="arctic-glass">Arctic Glass (Light)</option>
+                    <option value="ocean-serenity">Ocean Serenity</option>
+                    <option value="forest-zen">Forest Zen</option>
+                    <option value="sunset-gold">Sunset Gold</option>
+                    <option value="graphite-titanium">Graphite Titanium</option>
+                    <option value="custom">Custom User Theme</option>
+                  </select>
+                </div>
+                <div id="custom-theme-controls" class="form-grid-2 hidden">
+                  <div class="form-group">
+                    <label for="custom-bg-color">Background</label>
+                    <input type="color" id="custom-bg-color" class="input-color" value="#080B12">
+                  </div>
+                  <div class="form-group">
+                    <label for="custom-surface-color">Surface</label>
+                    <input type="color" id="custom-surface-color" class="input-color" value="#151A25">
+                  </div>
+                  <div class="form-group">
+                    <label for="custom-accent-color">Accent</label>
+                    <input type="color" id="custom-accent-color" class="input-color" value="#00D4FF">
+                  </div>
+                  <div class="form-group">
+                    <label for="custom-text-color">Text</label>
+                    <input type="color" id="custom-text-color" class="input-color" value="#FFFFFF">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="settings-atmosphere-select">Visual Atmosphere</label>
+                  <select id="settings-atmosphere-select" class="input-field">
+                    <option value="mountain-lake">Mountain Lake</option>
+                    <option value="ocean-horizon">Ocean Horizon</option>
+                    <option value="forest-retreat">Forest Retreat</option>
+                    <option value="city-night">City at Night</option>
+                    <option value="northern-lights">Northern Lights</option>
+                    <option value="minimalist-dark">Minimalist Dark</option>
+                    <option value="custom-bg">Custom Background Photo</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="settings-bg-upload">Upload Personal Background Photo</label>
+                  <input type="file" id="settings-bg-upload" class="input-field" accept="image/*">
+                </div>
+                <label class="switch-label">
+                  <input type="checkbox" id="settings-reduced-motion">
+                  <span>Reduced Motion Mode</span>
+                </label>
+              </div>
+            </article>
+
+            <!-- Life Score Weights & Life Areas -->
+            <article class="glass-card">
+              <div class="card-header">
+                <h2>Life Score Weights</h2>
+              </div>
+              <form id="score-weights-form" class="form-stack">
+                <div class="weight-row">
+                  <label><input type="checkbox" id="weight-en-habits" checked> Daily Habits (%)</label>
+                  <input type="number" id="weight-val-habits" class="input-field input-xs" min="0" max="100" value="30">
+                </div>
+                <div class="weight-row">
+                  <label><input type="checkbox" id="weight-en-priorities" checked> Daily Priorities (%)</label>
+                  <input type="number" id="weight-val-priorities" class="input-field input-xs" min="0" max="100" value="25">
+                </div>
+                <div class="weight-row">
+                  <label><input type="checkbox" id="weight-en-health" checked> Health Activities (%)</label>
+                  <input type="number" id="weight-val-health" class="input-field input-xs" min="0" max="100" value="20">
+                </div>
+                <div class="weight-row">
+                  <label><input type="checkbox" id="weight-en-goals" checked> Goal Progress (%)</label>
+                  <input type="number" id="weight-val-goals" class="input-field input-xs" min="0" max="100" value="15">
+                </div>
+                <div class="weight-row">
+                  <label><input type="checkbox" id="weight-en-reflection" checked> Daily Reflection (%)</label>
+                  <input type="number" id="weight-val-reflection" class="input-field input-xs" min="0" max="100" value="10">
+                </div>
+                <p id="weight-total-hint" class="muted-text tiny">Active weights are normalised automatically to 100%.</p>
+                <button type="submit" class="btn btn-primary btn-sm">Update Weights</button>
+              </form>
+
+              <hr class="divider">
+              <div class="form-group">
+                <label for="new-life-area-input">Add Custom Life Area</label>
+                <div class="input-with-btn">
+                  <input type="text" id="new-life-area-input" class="input-field input-sm" placeholder="e.g., Spirituality or Travel" maxlength="40">
+                  <button type="button" id="btn-add-life-area" class="btn btn-secondary btn-sm">Add</button>
+                </div>
+              </div>
+              <div id="life-areas-chips" class="chips-wrap"></div>
+            </article>
+
+            <!-- Notifications & Reminders -->
+            <article class="glass-card">
+              <div class="card-header">
+                <h2>Notifications &amp; Reminders</h2>
+              </div>
+              <div class="form-stack">
+                <p class="muted-text tiny">
+                  Browser notifications require explicit permission and generally work while the app or browser session is active. In-app reminders are always provided as a reliable fallback.
+                </p>
+                <button type="button" id="btn-request-notif-perm" class="btn btn-secondary btn-sm">Request Browser Notification Permission</button>
+                <span id="notif-perm-status" class="muted-text tiny">Status: Checking...</span>
+
+                <div class="reminder-config-list" id="reminder-config-list">
+                  <label class="switch-label"><input type="checkbox" data-rem="planning" checked><span>Daily Planning Reminder</span></label>
+                  <label class="switch-label"><input type="checkbox" data-rem="habits" checked><span>Habit Check-In Reminder</span></label>
+                  <label class="switch-label"><input type="checkbox" data-rem="workout" checked><span>Workout Day Reminder</span></label>
+                  <label class="switch-label"><input type="checkbox" data-rem="water" checked><span>Hydration Reminder</span></label>
+                  <label class="switch-label"><input type="checkbox" data-rem="focus"><span>Focus Session Reminder</span></label>
+                  <label class="switch-label"><input type="checkbox" data-rem="reflection" checked><span>Evening Reflection Reminder</span></label>
+                </div>
+              </div>
+            </article>
+
+            <!-- Backup, Restore & Data Ownership -->
+            <article class="glass-card">
+              <div class="card-header">
+                <h2>Backup, Export &amp; Local Storage</h2>
+              </div>
+              <div class="form-stack">
+                <p class="muted-text tiny">
+                  IndexedDB data is stored locally on this browser and device only. It does not automatically synchronise between phones and computers. Browser storage can be cleared by browser settings, so please export regular backups.
+                </p>
+                <div class="btn-grid-2">
+                  <button type="button" id="btn-export-json" class="btn btn-primary btn-sm">Download JSON Backup</button>
+                  <button type="button" id="btn-copy-backup" class="btn btn-secondary btn-sm">Copy Backup JSON</button>
+                  <label class="btn btn-secondary btn-sm" for="input-import-json">Restore JSON File</label>
+                  <input type="file" id="input-import-json" class="sr-only" accept="application/json,.json">
+                  <button type="button" id="btn-paste-backup" class="btn btn-secondary btn-sm">Paste Backup JSON</button>
+                </div>
+
+                <div class="form-group">
+                  <label for="import-mode-select">Import Behaviour</label>
+                  <select id="import-mode-select" class="input-field input-sm">
+                    <option value="merge">Merge with existing records</option>
+                    <option value="replace">Replace all existing data (Destructive)</option>
+                  </select>
+                </div>
+
+                <div class="btn-grid-2">
+                  <button type="button" id="btn-export-csv-tasks" class="btn btn-ghost btn-xs">Export Tasks (CSV)</button>
+                  <button type="button" id="btn-export-csv-scores" class="btn btn-ghost btn-xs">Export Scores (CSV)</button>
+                  <button type="button" id="btn-export-csv-journal" class="btn btn-ghost btn-xs">Export Journal (CSV)</button>
+                  <button type="button" id="btn-export-csv-health" class="btn btn-ghost btn-xs">Export Health (CSV)</button>
+                </div>
+
+                <hr class="divider">
+                <button type="button" id="btn-clear-all-data" class="btn btn-danger btn-sm">Clear All Local Data</button>
+              </div>
+            </article>
+
+            <!-- PWA Installation & About Section -->
+            <article class="glass-card settings-wide">
+              <div class="card-header">
+                <h2>About &amp; Installation</h2>
+              </div>
+              <div class="about-grid">
+                <div class="about-info">
+                  <p><strong>Application:</strong> Life Operating System cum Planner</p>
+                  <p><strong>Created by:</strong> Subin Khullar 😎</p>
+                  <p><strong>Edition:</strong> 2027 Edition | Version 1.0</p>
+                  <p><strong>Tagline:</strong> Design Your Days. Master Your Life.</p>
+                  <p class="about-copyright"><strong>Copyright:</strong> Copyright ©️ 2026 Subin Khullar. All rights reserved.</p>
+                  <p class="muted-text tiny">
+                    Offline-first Progressive Web App powered by standard HTML5, CSS3, Vanilla JavaScript, IndexedDB, Web Audio API, and Service Workers.
+                  </p>
+                </div>
+                <div class="install-instructions">
+                  <h3>Install as an App</h3>
+                  <ul class="install-list">
+                    <li><strong>Android (Chrome/Edge):</strong> Tap "Install App" when prompted or use browser menu → <em>Add to Home screen / Install app</em>.</li>
+                    <li><strong>iPhone / iPad (Safari):</strong> Tap the <em>Share</em> icon, then choose <em>Add to Home Screen</em>.</li>
+                    <li><strong>Desktop (Chrome/Edge):</strong> Click the install icon in the address bar or browser menu → <em>Install Life OS</em>.</li>
+                  </ul>
+                  <p class="muted-text tiny">Note: Full PWA installation and Service Worker offline caching require serving via HTTPS or localhost (not <code>file://</code>).</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Application Footer with Required Copyright -->
+      <footer class="app-footer">
+        <p>Life Operating System cum Planner by Subin Khullar 😎 · 2027 Edition (v1.0)</p>
+        <p>Copyright ©️ 2026 Subin Khullar. All rights reserved.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav glass-panel" aria-label="Mobile Bottom Navigation">
+    <button type="button" class="mob-nav-btn active" data-view="home">
+      <span aria-hidden="true">⌂</span><span>Home</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-view="planner">
+      <span aria-hidden="true">☑</span><span>Planner</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-view="calendar">
+      <span aria-hidden="true">▦</span><span>Calendar</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-view="habits">
+      <span aria-hidden="true">✦</span><span>Habits</span>
+    </button>
+    <button type="button" id="btn-mobile-more" class="mob-nav-btn" aria-haspopup="dialog" aria-expanded="false">
+      <span aria-hidden="true">☰</span><span>More</span>
+    </button>
+  </nav>
+
+  <!-- Mobile "More" Navigation Sheet -->
+  <div id="mobile-more-sheet" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="More Navigation Modules">
+    <div class="bottom-sheet glass-panel">
+      <div class="modal-header">
+        <h2>All Modules</h2>
+        <button type="button" class="btn-icon modal-close" data-close-modal="mobile-more-sheet" aria-label="Close menu">✕</button>
+      </div>
+      <div class="more-grid">
+        <button type="button" class="more-tile" data-view="goals"><span>◎</span>Goals</button>
+        <button type="button" class="more-tile" data-view="health"><span>♥</span>Health</button>
+        <button type="button" class="more-tile" data-view="insights"><span>◔</span>Insights</button>
+        <button type="button" class="more-tile" data-view="journal"><span>✎</span>Journal</button>
+        <button type="button" class="more-tile" data-view="focus"><span>◷</span>Focus</button>
+        <button type="button" class="more-tile" data-view="profile"><span>☺</span>Profile</button>
+        <button type="button" class="more-tile" data-view="settings"><span>⚙</span>Settings</button>
+        <button type="button" class="more-tile" id="btn-more-search"><span>🔍</span>Search</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GLOBAL COMMAND CENTRE & SMART SEARCH MODAL
+       ========================================================= -->
+  <div id="command-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="command-modal-title">
+    <div class="modal-dialog glass-panel modal-lg">
+      <div class="modal-header">
+        <h2 id="command-modal-title">Command Centre &amp; Smart Search</h2>
+        <button type="button" class="btn-icon modal-close" data-close-modal="command-modal" aria-label="Close search">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="search" id="global-search-input" class="input-field" placeholder="Search tasks, goals, habits, journal entries, calendar events, or jump to views...">
+        <div class="command-quick-row">
+          <button type="button" class="btn btn-secondary btn-xs" data-action="add-task">+ Task</button>
+          <button type="button" class="btn btn-secondary btn-xs" data-action="add-habit">+ Habit</button>
+          <button type="button" class="btn btn-secondary btn-xs" data-action="add-goal">+ Goal</button>
+          <button type="button" class="btn btn-secondary btn-xs" data-action="add-workout">+ Workout</button>
+          <button type="button" class="btn btn-secondary btn-xs" data-action="add-journal">+ Journal</button>
+          <button type="button" class="btn btn-secondary btn-xs" data-action="start-focus">Start Focus</button>
+        </div>
+        <div id="global-search-results" class="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       REUSABLE CRUD MODALS (Task, Goal, Habit, Workout, Event, Briefing, Review, Dashboard Customiser)
+       ========================================================= -->
+
+  <!-- Task Modal -->
+  <div id="task-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+    <div class="modal-dialog glass-panel">
+      <div class="modal-header">
+        <h2 id="task-modal-title">Add Task</h2>
+        <button type="button" class="btn-icon modal-close" data-close-modal="task-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="task-form" class="modal-body form-stack">
+        <input type="hidden" id="task-id">
+        <div class="form-group">
+          <label for="task-title">Task Title</label>
+          <input type="text" id="task-title" class="input-field" required maxlength="160">
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="task-date">Date</label>
+            <input type="date" id="task-date" class="input-field" required>
+          </div>
+          <div class="form-group">
+            <label for="task-due-time">Due Time (Optional)</label>
+            <input type="time" id="task-due-time" class="input-field">
+          </div>
+          <div class="form-group">
+            <label for="task-category">Life Area</label>
+            <select id="task-category" class="input-field"></select>
+          </div>
+          <div class="form-group">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority" class="input-field">
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <label class="switch-label"><input type="checkbox" id="task-is-mit"><span>Top 3 Priority (MIT)</span></label>
+          <div class="form-group">
+            <label for="task-recurrence">Recurrence</label>
+            <select id="task-recurrence" class="input-field">
+              <option value="none">One-time</option>
+              <option value="daily">Daily</option>
+              <option value="weekdays">Weekdays</option>
+              <option value="weekly">Weekly</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="task-notes">Notes</label>
+          <textarea id="task-notes" class="input-field" rows="3"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="task-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Goal Modal -->
+  <div id="goal-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="goal-modal-title">
+    <div class="modal-dialog glass-panel modal-lg">
+      <div class="modal-header">
+        <h2 id="goal-modal-title">Add Annual Goal</h2>
+        <button type="button" class="btn-icon modal-close" data-close-modal="goal-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="goal-form" class="modal-body form-stack">
+        <input type="hidden" id="goal-id">
+        <div class="form-group">
+          <label for="goal-title">Goal Title</label>
+          <input type="text" id="goal-title" class="input-field" required maxlength="160">
+        </div>
+        <div class="form-group">
+          <label for="goal-description">Description</label>
+          <textarea id="goal-description" class="input-field" rows="2"></textarea>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="goal-category">Life Area</label>
+            <select id="goal-category" class="input-field"></select>
+          </div>
+          <div class="form-group">
+            <label for="goal-target-date">Target Date</label>
+            <input type="date" id="goal-target-date" class="input-field" value="2027-12-31">
+          </div>
+          <div class="form-group">
+            <label for="goal-priority">Priority</label>
+            <select id="goal-priority" class="input-field">
+              <option value="high" selected>High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="goal-next-action">Next Actionable Step</label>
+            <input type="text" id="goal-next-action" class="input-field" maxlength="160">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Milestones (at least 4 recommended)</label>
+          <div id="goal-milestones-inputs" class="stack-xs"></div>
+          <button type="button" id="btn-add-milestone-field" class="btn btn-ghost btn-xs" style="margin-top: 0.4rem;">+ Add Milestone</button>
+        </div>
+        <div class="form-group">
+          <label for="goal-notes">Notes</label>
+          <textarea id="goal-notes" class="input-field" rows="2"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="goal-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Habit Modal -->
+  <div id="habit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="habit-modal-title">
+    <div class="modal-dialog glass-panel">
+      <div class="modal-header">
+        <h2 id="habit-modal-title">Add Habit</h2>
+        <button type="button" class="btn-icon modal-close" data-close-modal="habit-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="habit-form" class="modal-body form-stack">
+        <input type="hidden" id="habit-id">
+        <div class="form-group">
+          <label for="habit-title">Habit Name</label>
+          <input type="text" id="habit-title" class="input-field" required maxlength="100">
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="habit-frequency">Schedule Type</label>
+            <select id="habit-frequency" class="input-field">
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly (Select Days)</option>
+              <option value="custom">Custom Days</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="habit-color">Habit Colour</label>
+            <input type="color" id="habit-color" class="input-color" value="#00D4FF">
+          </div>
+        </div>
+        <div id="habit-custom-days-wrap" class="weekday-toggle-grid hidden">
+          <label class="day-chip"><input type="checkbox" name="habitDays" value="1"><span>Mon</span></label>
+          <label class="day-chip"><input type="checkbox" name="habitDays" value="2"><span>Tue</span></label>
+          <label class="day-chip"><input type="checkbox" name="habitDays" value="3"><span>Wed</span></label>
+          <label class="day-chip"><input type="checkbox" name="habitDays" value="4"><span>Thu</span></label>
+          <label class="day-chip"><input type="checkbox" name="habitDays" value="5"><span>Fri</span></label>
+          <label class="day-chip"><input type="checkbox" name="habitDays" value="6"><span>Sat</span></label>
+          <label class="day-chip"><input type="checkbox" name="habitDays" value="0"><span>Sun</span></label>
+        </div>
+        <div class="form-group">
+          <label for="habit-reminder-time">Reminder Time (Optional)</label>
+          <input type="time" id="habit-reminder-time" class="input-field">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="habit-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Habit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Workout Modal -->
+  <div id="workout-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="workout-modal-title">
+    <div class="modal-dialog glass-panel">
+      <div class="modal-header">
+        <h2 id="workout-modal-title">Log Workout</h2>
+        <button type="button" class="btn-icon modal-close" data-close-modal="workout-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="workout-form" class="modal-body form-stack">
+        <input type="hidden" id="workout-id">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="workout-date">Date</label>
+            <input type="date" id="workout-date" class="input-field" required>
+          </div>
+          <div class="form-group">
+            <label for="workout-exercise">Exercise</label>
+            <select id="workout-exercise" class="input-field"></select>
+          </div>
+          <div class="form-group">
+            <label for="workout-sets">Sets</label>
+            <input type="number" id="workout-sets" class="input-field" min="1" max="100" value="3">
+          </div>
+          <div class="form-group">
+            <label for="workout-reps">Reps</label>
+            <input type="number" id="workout-reps" class="input-field" min="1" max="1000" value="10">
+          </div>
+          <div class="form-group">
+            <label for="workout-weight">Weight (kg)</label>
+            <input type="number" id="workout-weight" class="input-field" min="0" step="0.5" value="0">
+          </div>
+          <div class="form-group">
+            <label for="workout-duration">Duration (min)</label>
+            <input type="number" id="workout-duration" class="input-field" min="1" max="600" value="30">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="workout-notes">Notes</label>
+          <textarea id="workout-notes" class="input-field" rows="2"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="workout-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Workout</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Calendar Event Modal -->
+  <div id="event-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="event-modal-title">
+    <div class="modal-dialog glass-panel">
+      <div class="modal-header">
+        <h2 id="event-modal-title">Add Calendar Event</h2>
+        <button type="button" class="btn-icon modal-close" data-close-modal="event-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="event-form" class="modal-body form-stack">
+        <input type="hidden" id="event-id">
+        <div class="form-group">
+          <label for="event-title">Event Title</label>
+          <input type="text" id="event-title" class="input-field" required maxlength="140">
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="event-date">Date</label>
+            <input type="date" id="event-date" class="input-field" required>
+          </div>
+          <div class="form-group">
+            <label for="event-time">Time</label>
+            <input type="time" id="event-time" class="input-field">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="event-notes">Details</label>
+          <textarea id="event-notes" class="input-field" rows="2"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="event-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Info / Briefing / Review / Custom Dashboard Generic Modal -->
+  <div id="info-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="modal-dialog glass-panel modal-lg">
+      <div class="modal-header">
+        <h2 id="info-modal-title">Details</h2>
+        <button type="button" class="btn-icon modal-close" data-close-modal="info-modal" aria-label="Close">✕</button>
+      </div>
+      <div id="info-modal-body" class="modal-body"></div>
+      <div id="info-modal-footer" class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal="info-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast / In-App Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Celebration Overlay (at Life Score 100) -->
+  <div id="celebration-overlay" class="celebration-overlay hidden" role="status" aria-live="polite">
+    <canvas id="celebration-canvas" class="celebration-canvas" aria-hidden="true"></canvas>
+    <div class="celebration-card glass-panel">
+      <span class="celebration-emoji" aria-hidden="true">🏆</span>
+      <h2>100 / 100 — Mastered Day!</h2>
+      <p id="celebration-message">Outstanding execution today. Every pillar aligned.</p>
+      <button type="button" id="btn-close-celebration" class="btn btn-primary btn-sm">Continue</button>
+    </div>
+  </div>
+
+  <!-- Application Scripts (Deferred, Modular, Dependency-Ordered) -->
+  <script src="./db.js" defer></script>
+  <script src="./audio.js" defer></script>
+  <script src="./analytics.js" defer></script>
+  <script src="./calendar.js" defer></script>
+  <script src="./health.js" defer></script>
+  <script src="./journal.js" defer></script>
+  <script src="./focus.js" defer></script>
+  <script src="./backup.js" defer></script>
+  <script src="./notifications.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
