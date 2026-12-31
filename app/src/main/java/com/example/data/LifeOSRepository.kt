@@ -454,7 +454,9 @@ class LifeOSRepository(private val dao: LifeOSDao) {
                 put(JSONObject().apply {
                     put("id", t.id); put("title", t.title); put("date", t.date); put("dueTime", t.dueTime)
                     put("category", t.category); put("priority", t.priority); put("isMit", t.isMit)
-                    put("recurrence", t.recurrence); put("notes", t.notes); put("completed", t.completed)
+                    put("recurrence", t.recurrence); put("parentRecurringId", t.parentRecurringId ?: "")
+                    put("notes", t.notes); put("completed", t.completed)
+                    put("completedAt", t.completedAt ?: JSONObject.NULL)
                     put("order", t.sortOrder)
                 })
             }
@@ -544,6 +546,8 @@ class LifeOSRepository(private val dao: LifeOSDao) {
                 throw IllegalArgumentException("Missing Life OS backup metadata.")
             }
 
+            val priorProfile = dao.getProfile()
+            val priorSettings = dao.getSettings()
             if (replace) {
                 clearAllDatabaseData(reseed = false)
             }
@@ -567,7 +571,8 @@ class LifeOSRepository(private val dao: LifeOSDao) {
                             weekStart = o.optInt("weekStart", 1),
                             focusScope = o.optString("focusScope", "complete"),
                             workoutDaysCsv = DateUtils.formatIntSetCsv(wdList),
-                            exercisePreference = o.optString("exercisePreference", "Strength & Conditioning")
+                            exercisePreference = o.optString("exercisePreference", "Strength & Conditioning"),
+                            photoPath = priorProfile?.photoPath
                         )
                     )
                     count++
@@ -590,6 +595,7 @@ class LifeOSRepository(private val dao: LifeOSDao) {
                             customSurfaceHex = ct?.optString("surface", "#151A25") ?: "#151A25",
                             customAccentHex = ct?.optString("accent", "#00D4FF") ?: "#00D4FF",
                             customTextHex = ct?.optString("text", "#FFFFFF") ?: "#FFFFFF",
+                            customBackgroundPath = priorSettings?.customBackgroundPath,
                             reducedMotion = o.optBoolean("reducedMotion", false),
                             waterTarget = o.optInt("waterTarget", 8),
                             habitsEnabled = sw?.optJSONObject("habits")?.optBoolean("enabled", true) ?: true,
@@ -609,7 +615,15 @@ class LifeOSRepository(private val dao: LifeOSDao) {
                             remindWater = rm?.optBoolean("water", true) ?: true,
                             remindFocus = rm?.optBoolean("focus", false) ?: false,
                             remindReflection = rm?.optBoolean("reflection", true) ?: true,
-                            dashboardModulesJson = o.optString("dashboardModulesJson", serializeModules(LifeOSConstants.DEFAULT_DASHBOARD_MODULES))
+                            dashboardModulesJson = o.optString("dashboardModulesJson", serializeModules(LifeOSConstants.DEFAULT_DASHBOARD_MODULES)),
+                            masterVolume = priorSettings?.masterVolume ?: 0.7f,
+                            musicVolume = priorSettings?.musicVolume ?: 0.6f,
+                            sfxVolume = priorSettings?.sfxVolume ?: 0.8f,
+                            audioMuted = priorSettings?.audioMuted ?: false,
+                            sfxEnabled = priorSettings?.sfxEnabled ?: true,
+                            audioLoop = priorSettings?.audioLoop ?: true,
+                            ambientType = priorSettings?.ambientType ?: "rain",
+                            lastActiveDate = priorSettings?.lastActiveDate ?: ""
                         )
                     )
                     count++
@@ -688,8 +702,10 @@ class LifeOSRepository(private val dao: LifeOSDao) {
                         priority = o.optString("priority", "medium"),
                         isMit = o.optBoolean("isMit", false),
                         recurrence = o.optString("recurrence", "none"),
+                        parentRecurringId = o.optString("parentRecurringId").ifBlank { null },
                         notes = o.optString("notes"),
                         completed = o.optBoolean("completed", false),
+                        completedAt = if (o.isNull("completedAt")) null else o.optLong("completedAt"),
                         sortOrder = o.optLong("order", i.toLong())
                     ))
                 }

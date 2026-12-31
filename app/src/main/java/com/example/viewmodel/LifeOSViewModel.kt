@@ -306,14 +306,21 @@ class LifeOSViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private suspend fun recalculateTodayScore() {
+        recalculateScoreForDate(_uiState.value.todayKey)
+    }
+
+    private suspend fun recalculateScoreForDate(dateKey: String) {
         val today = _uiState.value.todayKey
+        val isToday = dateKey == today
         val prevScore = _uiState.value.todayScore
-        val (newScore, breakdown) = repo.calculateAndSaveDailyScore(today)
-        _uiState.update { it.copy(todayScore = newScore, todayBreakdown = breakdown) }
-        if (newScore == 100 && prevScore < 100 && today !in celebratedDates) {
-            celebratedDates.add(today)
-            audioEngine.playEffect("celebration")
-            _uiState.update { it.copy(showCelebration = true) }
+        val (newScore, breakdown) = repo.calculateAndSaveDailyScore(dateKey)
+        if (isToday) {
+            _uiState.update { it.copy(todayScore = newScore, todayBreakdown = breakdown) }
+            if (newScore == 100 && prevScore < 100 && today !in celebratedDates) {
+                celebratedDates.add(today)
+                audioEngine.playEffect("celebration")
+                _uiState.update { it.copy(showCelebration = true) }
+            }
         }
         refreshReminders()
     }
@@ -372,23 +379,25 @@ class LifeOSViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             repo.saveTask(task)
             audioEngine.playEffect("click")
-            recalculateTodayScore()
+            recalculateScoreForDate(task.date)
             showToast("Task saved.")
         }
     }
 
     fun toggleTask(taskId: String) {
         viewModelScope.launch {
+            val taskDate = _uiState.value.tasks.find { it.id == taskId }?.date ?: _uiState.value.todayKey
             repo.toggleTask(taskId)
             audioEngine.playEffect("task")
-            recalculateTodayScore()
+            recalculateScoreForDate(taskDate)
         }
     }
 
     fun deleteTask(taskId: String) {
         viewModelScope.launch {
+            val taskDate = _uiState.value.tasks.find { it.id == taskId }?.date ?: _uiState.value.todayKey
             repo.deleteTask(taskId)
-            recalculateTodayScore()
+            recalculateScoreForDate(taskDate)
             showToast("Task deleted.")
         }
     }
@@ -450,7 +459,7 @@ class LifeOSViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             val done = repo.toggleHabitForDate(habitId, dateKey)
             if (done) audioEngine.playEffect("habit")
-            recalculateTodayScore()
+            recalculateScoreForDate(dateKey)
         }
     }
 
@@ -479,15 +488,16 @@ class LifeOSViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             repo.saveWorkoutLog(log)
             audioEngine.playEffect("task")
-            recalculateTodayScore()
+            recalculateScoreForDate(log.date)
             showToast("Workout logged.")
         }
     }
 
     fun deleteWorkoutLog(id: String) {
         viewModelScope.launch {
+            val dateKey = _uiState.value.workoutLogs.find { it.id == id }?.date ?: _uiState.value.todayKey
             repo.deleteWorkoutLog(id)
-            recalculateTodayScore()
+            recalculateScoreForDate(dateKey)
         }
     }
 
@@ -496,7 +506,7 @@ class LifeOSViewModel(app: Application) : AndroidViewModel(app) {
             val target = _uiState.value.settings.waterTarget.coerceAtLeast(1)
             repo.setWaterGlasses(dateKey, count, target)
             audioEngine.playEffect("click")
-            recalculateTodayScore()
+            recalculateScoreForDate(dateKey)
         }
     }
 
@@ -507,7 +517,7 @@ class LifeOSViewModel(app: Application) : AndroidViewModel(app) {
             val next = (cur + delta).coerceIn(0, 30)
             repo.setWaterGlasses(dateKey, next, target)
             audioEngine.playEffect("click")
-            recalculateTodayScore()
+            recalculateScoreForDate(dateKey)
             if (delta > 0) showToast("Hydration: $next / $target glasses")
         }
     }
@@ -529,7 +539,7 @@ class LifeOSViewModel(app: Application) : AndroidViewModel(app) {
                 return@launch
             }
             repo.saveSleep(SleepLogEntity(dateKey, bedtime, waketime, hours, quality.coerceIn(1, 5)))
-            recalculateTodayScore()
+            recalculateScoreForDate(dateKey)
             showToast("Sleep saved (${hours}h).")
         }
     }
@@ -537,7 +547,7 @@ class LifeOSViewModel(app: Application) : AndroidViewModel(app) {
     fun saveActivity(dateKey: String, steps: Int, minutes: Int) {
         viewModelScope.launch {
             repo.saveActivity(ActivityLogEntity(dateKey, steps.coerceAtLeast(0), minutes.coerceAtLeast(0)))
-            recalculateTodayScore()
+            recalculateScoreForDate(dateKey)
             showToast("Activity logged.")
         }
     }
@@ -561,7 +571,7 @@ class LifeOSViewModel(app: Application) : AndroidViewModel(app) {
                 "$label · ${entry.date}"
             }
             repo.saveJournalEntry(entry.copy(title = safeTitle, updatedAt = System.currentTimeMillis()))
-            recalculateTodayScore()
+            recalculateScoreForDate(entry.date)
             if (showConfirmation) showToast("Journal entry saved.")
         }
     }
@@ -589,8 +599,9 @@ class LifeOSViewModel(app: Application) : AndroidViewModel(app) {
 
     fun deleteJournalEntry(id: String) {
         viewModelScope.launch {
+            val dateKey = _uiState.value.journalEntries.find { it.id == id }?.date ?: _uiState.value.todayKey
             repo.deleteJournalEntry(id)
-            recalculateTodayScore()
+            recalculateScoreForDate(dateKey)
             showToast("Journal entry deleted.")
         }
     }
@@ -935,6 +946,12 @@ class LifeOSViewModel(app: Application) : AndroidViewModel(app) {
     fun clearAllData() {
         viewModelScope.launch {
             audioEngine.stopAmbient()
+            withContext(Dispatchers.IO) {
+                val filesDir = lifeOSApp.filesDir
+                runCatching { File(filesDir, "profile_avatar.jpg").delete() }
+                runCatching { File(filesDir, "custom_bg.jpg").delete() }
+                runCatching { File(filesDir, "audio_assets").deleteRecursively() }
+            }
             repo.clearAllDatabaseData(reseed = true)
             celebratedDates.clear()
             recalculateTodayScore()

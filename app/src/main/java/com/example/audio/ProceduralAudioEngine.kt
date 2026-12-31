@@ -23,7 +23,7 @@ import kotlin.random.Random
 class ProceduralAudioEngine {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var ambientJob: Job? = null
-    private var ambientTrack: AudioTrack? = null
+    @Volatile private var ambientTrack: AudioTrack? = null
     private var mediaPlayer: MediaPlayer? = null
 
     @Volatile private var masterVolume = 0.7f
@@ -133,7 +133,6 @@ class ProceduralAudioEngine {
 
             try {
                 while (isActive) {
-                    val vol = effectiveMusicVolume()
                     for (i in 0 until chunkSize) {
                         val t = sampleIdx.toDouble() / sampleRate
                         val white = Random.nextDouble() * 2.0 - 1.0
@@ -193,7 +192,7 @@ class ProceduralAudioEngine {
                                 lp * 0.55
                             }
                         }
-                        buffer[i] = (s.coerceIn(-0.98, 0.98) * vol * 32000.0).toInt().toShort()
+                        buffer[i] = (s.coerceIn(-0.98, 0.98) * 32000.0).toInt().toShort()
                         sampleIdx++
                     }
                     if (!isActive) break
@@ -300,7 +299,7 @@ class ProceduralAudioEngine {
         }
     }
 
-    private fun playTone(freqHz: Double, durationMs: Int, gain: Float) {
+    private suspend fun playTone(freqHz: Double, durationMs: Int, gain: Float) {
         val sampleRate = 22050
         val numSamples = (sampleRate * durationMs) / 1000
         if (numSamples <= 0) return
@@ -330,12 +329,13 @@ class ProceduralAudioEngine {
                 .build()
         }.getOrNull() ?: return
 
-        runCatching {
+        try {
             track.write(samples, 0, samples.size)
             track.play()
-            Thread.sleep((durationMs + 40).toLong())
-            track.stop()
-            track.release()
+            delay((durationMs + 40).toLong())
+        } finally {
+            runCatching { track.stop() }
+            runCatching { track.release() }
         }
     }
 
