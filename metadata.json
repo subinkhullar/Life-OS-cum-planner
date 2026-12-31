@@ -1,0 +1,6 @@
+{
+  "name": "Life OS",
+  "description": "Design Your Days. Master Your Life. Offline-first personal Life Operating System, 3D Calendar, Goals, Habits, Health, Focus, and Journal by Subin Khullar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
